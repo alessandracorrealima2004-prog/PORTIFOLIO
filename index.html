@@ -1,0 +1,1052 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Alessandra | Tecnologia e Desenvolvimento</title>
+
+    <meta name="description" content="Portfólio profissional de Alessandra, estudante de Análise e Desenvolvimento de Sistemas.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --background: #080e1a;
+            --surface: #101a2b;
+            --blue: #398bff;
+            --blue-light: #70b5ff;
+            --white: #f4f7fc;
+            --muted: #9aa9bd;
+            --border: rgba(255,255,255,.09);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--background);
+            color: var(--white);
+            font-family: 'Inter', sans-serif;
+            line-height: 1.7;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            width: 88%;
+            max-width: 1150px;
+            margin: auto;
+        }
+
+        /* MENU */
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(8,14,26,.94);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .navbar {
+            min-height: 76px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .logo span {
+            color: var(--blue);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--muted);
+            font-size: 13px;
+            transition: .3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--blue-light);
+        }
+
+        .menu-button {
+            display: none;
+            background: none;
+            color: white;
+            border: none;
+            font-size: 27px;
+            cursor: pointer;
+        }
+
+        /* INÍCIO */
+
+        .hero {
+            min-height: 610px;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            width: 450px;
+            height: 450px;
+            right: -100px;
+            top: 40px;
+            background: rgba(57,139,255,.12);
+            filter: blur(100px);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .hero-content {
+            max-width: 780px;
+            position: relative;
+        }
+
+        .eyebrow {
+            color: var(--blue-light);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .hero h1 {
+            font-size: clamp(43px, 7vw, 76px);
+            line-height: 1.1;
+            letter-spacing: -4px;
+            margin: 25px 0;
+        }
+
+        .hero h1 span {
+            color: var(--blue);
+        }
+
+        .hero p {
+            color: var(--muted);
+            font-size: 17px;
+            max-width: 650px;
+            line-height: 1.9;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 35px;
+            flex-wrap: wrap;
+        }
+
+        .button {
+            padding: 13px 23px;
+            border-radius: 7px;
+            font-size: 13px;
+            font-weight: 700;
+            transition: .3s;
+            display: inline-block;
+        }
+
+        .button-primary {
+            background: var(--blue);
+            color: white;
+        }
+
+        .button-primary:hover {
+            background: #2675df;
+            transform: translateY(-3px);
+        }
+
+        .button-outline {
+            border: 1px solid var(--border);
+            color: white;
+        }
+
+        .button-outline:hover {
+            border-color: var(--blue);
+            color: var(--blue-light);
+        }
+
+        /* SEÇÕES */
+
+        section {
+            padding: 95px 0;
+            scroll-margin-top: 75px;
+        }
+
+        .section-label {
+            color: var(--blue-light);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .section-title {
+            font-size: clamp(30px, 4vw, 43px);
+            letter-spacing: -1.5px;
+            margin: 12px 0 18px;
+        }
+
+        .section-description {
+            color: var(--muted);
+            max-width: 700px;
+            font-size: 14px;
+            line-height: 1.9;
+        }
+
+        /* SOBRE */
+
+        .about {
+            background: #0c1422;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1.3fr .7fr;
+            gap: 55px;
+            align-items: center;
+        }
+
+        .about-text p {
+            color: var(--muted);
+            font-size: 14px;
+            margin-top: 15px;
+            line-height: 2;
+        }
+
+        .about-highlight {
+            background: var(--surface);
+            padding: 30px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+        }
+
+        .highlight-item {
+            padding: 15px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .highlight-item:last-child {
+            border-bottom: none;
+        }
+
+        .highlight-item strong {
+            display: block;
+            font-size: 14px;
+        }
+
+        .highlight-item span {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        /* EXPERIÊNCIA */
+
+        .experience {
+            background: var(--background);
+        }
+
+        .experience-list {
+            margin-top: 40px;
+            display: grid;
+            gap: 22px;
+        }
+
+        .experience-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 30px;
+            transition: .3s;
+        }
+
+        .experience-card:hover {
+            border-color: rgba(57,139,255,.6);
+            transform: translateY(-4px);
+        }
+
+        .experience-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 15px;
+        }
+
+        .experience-card h3 {
+            font-size: 20px;
+            margin-bottom: 4px;
+        }
+
+        .experience-card .role {
+            color: var(--blue-light);
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .experience-type {
+            font-size: 10px;
+            color: var(--blue-light);
+            background: rgba(57,139,255,.12);
+            padding: 6px 11px;
+            border-radius: 5px;
+        }
+
+        .experience-card p {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.9;
+        }
+
+        .experience-card ul {
+            padding-left: 20px;
+            margin-top: 14px;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .experience-card li {
+            padding: 4px 0;
+        }
+
+        /* HABILIDADES */
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 17px;
+            margin-top: 40px;
+        }
+
+        .skill-card {
+            background: var(--surface);
+            padding: 25px 20px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            transition: .3s;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--blue);
+        }
+
+        .skill-icon {
+            color: var(--blue-light);
+            font-size: 25px;
+            margin-bottom: 15px;
+        }
+
+        .skill-card h3 {
+            font-size: 15px;
+            margin-bottom: 8px;
+        }
+
+        .skill-card p {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        /* PROJETOS */
+
+        .projects {
+            background: #0c1422;
+            border-top: 1px solid var(--border);
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .project-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: .3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(57,139,255,.6);
+        }
+
+        .project-visual {
+            height: 190px;
+            background: linear-gradient(135deg, #102d53, #164b82);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-visual::before {
+            content: "";
+            position: absolute;
+            width: 230px;
+            height: 230px;
+            border: 1px solid rgba(255,255,255,.15);
+            border-radius: 50%;
+        }
+
+        .project-symbol {
+            font-size: 65px;
+            font-weight: 800;
+            color: white;
+            position: relative;
+        }
+
+        .project-info {
+            padding: 27px;
+        }
+
+        .project-info h3 {
+            font-size: 20px;
+            margin-bottom: 12px;
+        }
+
+        .project-info p {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.9;
+        }
+
+        .tags {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin: 20px 0;
+        }
+
+        .tag {
+            background: rgba(57,139,255,.12);
+            color: var(--blue-light);
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 10px;
+            font-weight: 600;
+        }
+
+        .project-link {
+            color: var(--blue-light);
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .project-link:hover {
+            color: white;
+        }
+
+        /* OBJETIVOS */
+
+        .goal-box {
+            background: linear-gradient(120deg, #102d53, #101a2b);
+            border: 1px solid rgba(57,139,255,.25);
+            padding: 40px;
+            border-radius: 14px;
+            margin-top: 35px;
+        }
+
+        .goal-box p {
+            color: #c4d1e2;
+            max-width: 800px;
+            font-size: 14px;
+            line-height: 2;
+        }
+
+        /* CONTATO */
+
+        .contact {
+            background: #0c1422;
+            border-top: 1px solid var(--border);
+            text-align: center;
+        }
+
+        .contact .section-description {
+            margin: auto;
+        }
+
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        footer {
+            padding: 25px 0;
+            text-align: center;
+            color: var(--muted);
+            font-size: 11px;
+            border-top: 1px solid var(--border);
+        }
+
+        /* CELULAR */
+
+        @media (max-width: 800px) {
+            .skills-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .menu-button {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 76px;
+                left: 0;
+                width: 100%;
+                background: #101a2b;
+                padding: 25px;
+                flex-direction: column;
+                text-align: center;
+                border-bottom: 1px solid var(--border);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .hero {
+                min-height: 570px;
+            }
+
+            .hero h1 {
+                letter-spacing: -2px;
+            }
+
+            .hero p {
+                font-size: 14px;
+            }
+
+            .skills-grid,
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            section {
+                padding: 70px 0;
+            }
+
+            .goal-box,
+            .experience-card {
+                padding: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="container navbar">
+
+        <a href="#inicio" class="logo">
+            Alessandra<span>.</span>dev
+        </a>
+
+        <button class="menu-button" id="menuButton"
+            aria-label="Abrir menu" aria-expanded="false">
+            ☰
+        </button>
+
+        <nav>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#inicio">Início</a></li>
+                <li><a href="#sobre">Sobre mim</a></li>
+                <li><a href="#experiencia">Experiência</a></li>
+                <li><a href="#habilidades">Habilidades</a></li>
+                <li><a href="#projetos">Projetos</a></li>
+                <li><a href="#contato">Contato</a></li>
+            </ul>
+        </nav>
+
+    </div>
+</header>
+
+<main>
+
+    <!-- INÍCIO -->
+
+    <section class="hero" id="inicio">
+        <div class="container">
+            <div class="hero-content">
+
+                <span class="eyebrow">
+                    Tecnologia • Desenvolvimento • Inovação
+                </span>
+
+                <h1>
+                    Olá, eu sou<br>
+                    <span>Alessandra.</span>
+                </h1>
+
+                <p>
+                    Estudante de Análise e Desenvolvimento de Sistemas,
+                    interessada em tecnologia e no desenvolvimento de
+                    soluções que transformam processos e resolvem
+                    problemas reais.
+                </p>
+
+                <div class="hero-buttons">
+
+                    <a href="#projetos" class="button button-primary">
+                        Explorar projetos →
+                    </a>
+
+                    <a href="#sobre" class="button button-outline">
+                        Conhecer minha trajetória
+                    </a>
+
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- SOBRE MIM -->
+
+    <section class="about" id="sobre">
+        <div class="container about-grid">
+
+            <div class="about-text">
+
+                <span class="section-label">01 / Sobre mim</span>
+
+                <h2 class="section-title">
+                    Tecnologia com propósito.
+                </h2>
+
+                <p>
+                    Sou estudante de Análise e Desenvolvimento de
+                    Sistemas no CEUNSP e estou construindo minha
+                    trajetória profissional na área de Tecnologia
+                    da Informação.
+                </p>
+
+                <p>
+                    Minha experiência profissional com Planejamento
+                    e Controle da Produção despertou meu interesse
+                    em utilizar a tecnologia para melhorar processos
+                    e desenvolver soluções.
+                </p>
+
+                <p>
+                    Tenho perfil prático, sou organizada, gosto de
+                    aprender, investigar problemas e transformar
+                    ideias em projetos reais.
+                </p>
+
+            </div>
+
+            <div class="about-highlight">
+
+                <div class="highlight-item">
+                    <strong>Formação</strong>
+                    <span>Análise e Desenvolvimento de Sistemas</span>
+                </div>
+
+                <div class="highlight-item">
+                    <strong>Instituição</strong>
+                    <span>CEUNSP</span>
+                </div>
+
+                <div class="highlight-item">
+                    <strong>Área de interesse</strong>
+                    <span>Desenvolvimento e Infraestrutura de TI</span>
+                </div>
+
+                <div class="highlight-item">
+                    <strong>Direcionamento</strong>
+                    <span>Tecnologia e Cibersegurança</span>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- EXPERIÊNCIA PROFISSIONAL -->
+
+    <section class="experience" id="experiencia">
+        <div class="container">
+
+            <span class="section-label">02 / Trajetória profissional</span>
+
+            <h2 class="section-title">
+                Experiência que constrói conhecimento.
+            </h2>
+
+            <p class="section-description">
+                Minha trajetória profissional me proporcionou
+                experiências em processos industriais, planejamento,
+                organização e trabalho em equipe.
+            </p>
+
+            <div class="experience-list">
+
+                <article class="experience-card">
+
+                    <div class="experience-top">
+                        <div>
+                            <h3>Multiaços</h3>
+                            <span class="role">
+                                Atuação em Planejamento e Controle da Produção (PCP)
+                            </span>
+                        </div>
+
+                        <span class="experience-type">
+                            Experiência atual
+                        </span>
+                    </div>
+
+                    <p>
+                        Atuação na área de PCP, acompanhando atividades
+                        relacionadas ao planejamento e organização
+                        da produção industrial.
+                    </p>
+
+                    <ul>
+                        <li>Lançamento e acompanhamento de ordens de produção (OPs).</li>
+                        <li>Consulta e organização de informações dos processos produtivos.</li>
+                        <li>Acompanhamento de ordens de serviço e pendências.</li>
+                        <li>Desenvolvimento de ideias para melhorar controles e rotinas do setor.</li>
+                    </ul>
+
+                </article>
+
+                <article class="experience-card">
+
+                    <div class="experience-top">
+                        <div>
+                            <h3>Aisin Automotive</h3>
+                            <span class="role">
+                                PCP e Logística | Assistente
+                            </span>
+                        </div>
+
+                        <span class="experience-type">
+                            Experiência anterior
+                        </span>
+                    </div>
+
+                    <p>
+                        Iniciei minha trajetória na empresa como
+                        menor aprendiz e, posteriormente, evoluí
+                        para a função de assistente, ampliando
+                        minhas responsabilidades profissionais.
+                    </p>
+
+                    <ul>
+                        <li>Atuação nas atividades de Planejamento e Controle da Produção.</li>
+                        <li>Acompanhamento de rotinas e processos logísticos.</li>
+                        <li>Apoio em atividades relacionadas à área contábil.</li>
+                        <li>Desenvolvimento de organização, responsabilidade e trabalho em equipe.</li>
+                    </ul>
+
+                </article>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- HABILIDADES -->
+
+    <section id="habilidades">
+        <div class="container">
+
+            <span class="section-label">03 / Conhecimentos</span>
+
+            <h2 class="section-title">
+                Habilidades e tecnologias.
+            </h2>
+
+            <p class="section-description">
+                Conhecimentos que venho desenvolvendo durante
+                minha formação acadêmica e projetos práticos.
+            </p>
+
+            <div class="skills-grid">
+
+                <div class="skill-card">
+                    <div class="skill-icon">⌨</div>
+                    <h3>Desenvolvimento Web</h3>
+                    <p>HTML, CSS e JavaScript.</p>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-icon">⌘</div>
+                    <h3>Programação</h3>
+                    <p>Python e lógica de programação.</p>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-icon">▤</div>
+                    <h3>Banco de Dados</h3>
+                    <p>SQL e consultas a bancos de dados.</p>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-icon">◇</div>
+                    <h3>Ferramentas</h3>
+                    <p>Visual Studio Code, Git e GitHub.</p>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- PROJETOS -->
+
+    <section class="projects" id="projetos">
+        <div class="container">
+
+            <span class="section-label">04 / Portfólio</span>
+
+            <h2 class="section-title">
+                Projetos em destaque.
+            </h2>
+
+            <p class="section-description">
+                Projetos desenvolvidos para aplicar conhecimentos
+                técnicos e transformar necessidades em soluções.
+            </p>
+
+            <div class="projects-grid">
+
+                <article class="project-card">
+
+                    <div class="project-visual">
+                        <span class="project-symbol">PCP</span>
+                    </div>
+
+                    <div class="project-info">
+
+                        <h3>PCP Dashboard</h3>
+
+                        <p>
+                            Aplicação web independente desenvolvida
+                            para facilitar a visualização e organização
+                            de informações de Planejamento e Controle
+                            da Produção.
+                        </p>
+
+                        <div class="tags">
+                            <span class="tag">HTML</span>
+                            <span class="tag">CSS</span>
+                            <span class="tag">JavaScript</span>
+                        </div>
+
+                        <a class="project-link"
+                           href="https://alessandracorrealima2004-prog.github.io/painel-pcp-dashboard/"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            Acessar projeto →
+                        </a>
+
+                    </div>
+
+                </article>
+
+                <article class="project-card">
+
+                    <div class="project-visual"
+                         style="background:linear-gradient(135deg,#173b4e,#176b79)">
+                        <span class="project-symbol">DEV</span>
+                    </div>
+
+                    <div class="project-info">
+
+                        <h3>Estudos e desenvolvimento</h3>
+
+                        <p>
+                            Repositório com exercícios, estudos
+                            acadêmicos e projetos desenvolvidos
+                            durante minha formação em ADS.
+                        </p>
+
+                        <div class="tags">
+                            <span class="tag">Python</span>
+                            <span class="tag">SQL</span>
+                            <span class="tag">GitHub</span>
+                        </div>
+
+                        <a class="project-link"
+                           href="https://github.com/alessandracorrealima2004-prog"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            Explorar GitHub →
+                        </a>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- OBJETIVOS -->
+
+    <section class="goals">
+        <div class="container">
+
+            <span class="section-label">05 / Desenvolvimento contínuo</span>
+
+            <h2 class="section-title">
+                Sempre em evolução.
+            </h2>
+
+            <div class="goal-box">
+
+                <p>
+                    Minha trajetória na tecnologia é guiada pela
+                    curiosidade, pelo aprendizado contínuo e pela
+                    busca de novos conhecimentos.
+
+                    Tenho interesse em desenvolvimento de sistemas,
+                    infraestrutura de TI e cibersegurança, áreas
+                    nas quais pretendo aprofundar meus conhecimentos
+                    e construir minha experiência profissional.
+
+                    Acredito que a combinação entre experiência prática,
+                    conhecimento acadêmico e tecnologia pode gerar
+                    soluções cada vez melhores.
+                </p>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- CONTATO -->
+
+    <section class="contact" id="contato">
+        <div class="container">
+
+            <span class="section-label">06 / Contato</span>
+
+            <h2 class="section-title">
+                Vamos nos conectar?
+            </h2>
+
+            <p class="section-description">
+                Acredito que boas conexões e a troca de conhecimentos
+                fazem parte da evolução profissional.
+            </p>
+
+            <div class="contact-links">
+
+                <a class="button button-primary"
+                   href="https://github.com/alessandracorrealima2004-prog"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    GitHub →
+                </a>
+
+                <a class="button button-outline"
+                   href="https://www.linkedin.com/in/alessandra-lopes-696b233a1/"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    LinkedIn →
+                </a>
+
+            </div>
+
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    <div class="container">
+        © <span id="year"></span> Alessandra.dev
+        | Desenvolvido com HTML, CSS e JavaScript.
+    </div>
+</footer>
+
+<script>
+
+    // Atualização automática do ano
+    document.getElementById("year").textContent =
+        new Date().getFullYear();
+
+    // Menu responsivo
+    const menuButton = document.getElementById("menuButton");
+    const navLinks = document.getElementById("navLinks");
+
+    menuButton.addEventListener("click", function() {
+
+        const isOpen = navLinks.classList.toggle("active");
+
+        menuButton.setAttribute("aria-expanded", isOpen);
+
+        menuButton.textContent = isOpen ? "✕" : "☰";
+
+    });
+
+    // Fechar menu ao selecionar uma seção
+    document.querySelectorAll(".nav-links a").forEach(link => {
+
+        link.addEventListener("click", function() {
+
+            navLinks.classList.remove("active");
+
+            menuButton.setAttribute("aria-expanded", "false");
+
+            menuButton.textContent = "☰";
+
+        });
+
+    });
+
+</script>
+
+</body>
+</html>
