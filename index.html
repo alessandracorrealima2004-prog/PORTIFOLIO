@@ -1,1512 +1,515 @@
 
 <!DOCTYPE html>
 <html lang="pt-BR">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Portfólio profissional de Alessandra, estudante de Análise e Desenvolvimento de Sistemas.">
-    <meta name="theme-color" content="#0b1020">
-    <title>Alessandra | Tecnologia e Desenvolvimento</title>
+    <meta name="description" content="Portfólio de Alessandra — tecnologia, desenvolvimento e projetos.">
+    <meta name="theme-color" content="#080910">
+    <title>Alessandra — Technology & Development</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-    <style>
-        :root {
-            --background: #0b1020;
-            --surface: #111a30;
-            --surface-light: #17233d;
-            --text: #f2f5ff;
-            --muted: #aab5cc;
-
-            --blue: #62a5ff;
-            --cyan: #55e0dc;
-            --purple: #b18cff;
-            --pink: #f18bc5;
-            --orange: #ffb86b;
-
-            --border: rgba(160, 185, 230, 0.15);
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            scroll-behavior: smooth;
-        }
-
-        body {
-            background:
-                radial-gradient(ellipse at 8% 8%, rgba(98, 165, 255, 0.13), transparent 32%),
-                radial-gradient(ellipse at 92% 28%, rgba(177, 140, 255, 0.11), transparent 32%),
-                radial-gradient(ellipse at 12% 72%, rgba(241, 139, 197, 0.055), transparent 28%),
-                radial-gradient(ellipse at 90% 85%, rgba(85, 224, 220, 0.055), transparent 30%),
-                var(--background);
-
-            color: var(--text);
-            font-family: "DM Sans", sans-serif;
-            line-height: 1.7;
-            overflow-x: hidden;
-        }
-
-        body::before {
-            content: "";
-            position: fixed;
-            inset: 0;
-            pointer-events: none;
-            z-index: -1;
-            opacity: 0.12;
-            background-image: radial-gradient(rgba(255,255,255,0.35) 0.7px, transparent 0.7px);
-            background-size: 28px 28px;
-        }
-
-        a {
-            color: inherit;
-            text-decoration: none;
-        }
-
-        button {
-            font: inherit;
-        }
-
-        .container {
-            width: min(1120px, 90%);
-            margin: auto;
-        }
-
-        .section {
-            padding: 105px 0;
-            scroll-margin-top: 95px;
-            position: relative;
-        }
-
-        .section:not(.hero)::before {
-            content: "";
-            position: absolute;
-            top: 0;
-            left: 5%;
-            width: 90%;
-            height: 1px;
-            background: linear-gradient(
-                90deg,
-                transparent,
-                rgba(98,165,255,0.2),
-                rgba(177,140,255,0.25),
-                rgba(241,139,197,0.2),
-                transparent
-            );
-        }
-
-        .section-heading {
-            margin-bottom: 42px;
-        }
-
-        .eyebrow {
-            color: var(--cyan);
-            font-size: 0.82rem;
-            font-weight: 700;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            display: inline-flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .eyebrow::before {
-            content: "";
-            width: 27px;
-            height: 2px;
-            background: linear-gradient(90deg, var(--blue), var(--purple), var(--pink));
-            border-radius: 10px;
-        }
-
-        .section-heading h2,
-        .contact-content h2 {
-            font-family: "Space Grotesk", sans-serif;
-            font-size: clamp(2rem, 4vw, 2.8rem);
-            margin-top: 8px;
-        }
-
-        .section-heading h2 span,
-        .contact-content h2 span {
-            background: linear-gradient(90deg, var(--blue), var(--purple), var(--pink));
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-        }
-
-        .section-heading p {
-            color: var(--muted);
-            margin-top: 10px;
-            max-width: 650px;
-        }
-
-        /* NAVEGAÇÃO */
-
-        header {
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            background: rgba(9, 14, 30, 0.93);
-            backdrop-filter: blur(18px);
-            border-bottom: 1px solid rgba(98, 165, 255, 0.18);
-            box-shadow: 0 5px 30px rgba(0, 0, 0, 0.18);
-        }
-
-        header::after {
-            content: "";
-            display: block;
-            height: 2px;
-            width: 100%;
-            background: linear-gradient(
-                90deg,
-                transparent,
-                var(--blue),
-                var(--purple),
-                var(--pink),
-                var(--orange),
-                var(--cyan),
-                transparent
-            );
-            opacity: 0.85;
-        }
-
-        nav {
-            min-height: 76px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 20px;
-            position: relative;
-        }
-
-        .logo {
-            font-family: "Space Grotesk", sans-serif;
-            font-size: 1.7rem;
-            font-weight: 700;
-            letter-spacing: -1px;
-            transition: 0.3s;
-        }
-
-        .logo:hover {
-            text-shadow: 0 0 18px var(--cyan);
-            transform: scale(1.05);
-        }
-
-        .logo span {
-            background: linear-gradient(135deg, var(--cyan), var(--purple), var(--pink));
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-        }
-
-        .nav-links {
-            display: flex;
-            align-items: center;
-            gap: 7px;
-            list-style: none;
-        }
-
-        .nav-links a {
-            position: relative;
-            display: inline-block;
-            padding: 9px 12px;
-            border-radius: 9px;
-            color: #b8c4dc;
-            font-size: 0.88rem;
-            transition: all 0.3s ease;
-        }
-
-        .nav-links a::before {
-            content: "";
-            position: absolute;
-            inset: 0;
-            border-radius: 9px;
-            background: linear-gradient(
-                120deg,
-                rgba(98,165,255,0.14),
-                rgba(177,140,255,0.13),
-                rgba(241,139,197,0.10)
-            );
-            opacity: 0;
-            transition: 0.3s;
-            z-index: -1;
-        }
-
-        .nav-links a::after {
-            content: "";
-            position: absolute;
-            bottom: 2px;
-            left: 50%;
-            width: 0;
-            height: 2px;
-            background: linear-gradient(90deg, var(--cyan), var(--purple), var(--pink));
-            transform: translateX(-50%);
-            border-radius: 10px;
-            transition: width 0.3s ease;
-        }
-
-        .nav-links a:hover,
-        .nav-links a.active {
-            color: white;
-            text-shadow: 0 0 12px rgba(85, 224, 220, 0.35);
-        }
-
-        .nav-links a:hover {
-            transform: translateY(-2px);
-        }
-
-        .nav-links a:hover::before,
-        .nav-links a.active::before {
-            opacity: 1;
-        }
-
-        .nav-links a:hover::after,
-        .nav-links a.active::after {
-            width: 65%;
-        }
-
-        .nav-actions {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .language-btn {
-            border: 1px solid rgba(85,224,220,0.4);
-            background: linear-gradient(
-                135deg,
-                rgba(98,165,255,0.13),
-                rgba(177,140,255,0.13),
-                rgba(241,139,197,0.08)
-            );
-            color: var(--text);
-            border-radius: 9px;
-            padding: 8px 13px;
-            cursor: pointer;
-            font-weight: 700;
-            transition: 0.25s;
-        }
-
-        .language-btn:hover {
-            border-color: var(--pink);
-            color: var(--pink);
-            box-shadow: 0 0 18px rgba(241,139,197,0.2);
-            transform: translateY(-2px);
-        }
-
-        .menu-btn {
-            display: none;
-            border: 0;
-            background: transparent;
-            color: var(--text);
-            font-size: 1.6rem;
-            cursor: pointer;
-        }
-
-        /* INÍCIO */
-
-        .hero {
-            min-height: 670px;
-            display: flex;
-            align-items: center;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .hero::before {
-            content: "";
-            position: absolute;
-            width: 420px;
-            height: 420px;
-            border: 1px solid rgba(98,165,255,0.17);
-            border-radius: 50%;
-            right: -150px;
-            top: 80px;
-            box-shadow:
-                0 0 0 45px rgba(98,165,255,0.025),
-                0 0 0 90px rgba(177,140,255,0.025),
-                0 0 0 135px rgba(241,139,197,0.018);
-        }
-
-        .hero::after {
-            content: "";
-            position: absolute;
-            width: 12px;
-            height: 12px;
-            border-radius: 50%;
-            background: var(--orange);
-            right: 17%;
-            top: 25%;
-            box-shadow:
-                0 0 25px var(--orange),
-                65px 125px 0 -3px var(--pink),
-                -90px 210px 0 -2px var(--cyan);
-            opacity: 0.8;
-        }
-
-        .hero-content {
-            position: relative;
-            z-index: 1;
-            max-width: 790px;
-            padding: 85px 0;
-        }
-
-        .hero-tag {
-            display: inline-flex;
-            align-items: center;
-            gap: 9px;
-            padding: 8px 14px;
-            border: 1px solid rgba(85,224,220,0.3);
-            background: rgba(85,224,220,0.07);
-            border-radius: 30px;
-            color: var(--cyan);
-            font-size: 0.85rem;
-            margin-bottom: 25px;
-        }
-
-        .hero-tag::before {
-            content: "";
-            width: 7px;
-            height: 7px;
-            background: var(--cyan);
-            border-radius: 50%;
-            box-shadow: 0 0 12px var(--cyan);
-        }
-
-        .hero h1 {
-            font-family: "Space Grotesk", sans-serif;
-            font-size: clamp(2.8rem, 7vw, 5.2rem);
-            line-height: 1.08;
-            letter-spacing: -3px;
-            max-width: 800px;
-        }
-
-        .hero h1 span {
-            background: linear-gradient(
-                90deg,
-                var(--blue),
-                var(--purple),
-                var(--pink),
-                var(--orange)
-            );
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-        }
-
-        .hero-description {
-            color: var(--muted);
-            max-width: 620px;
-            margin-top: 25px;
-            font-size: 1.08rem;
-        }
-
-        .hero-buttons {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 15px;
-            margin-top: 32px;
-        }
-
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            padding: 12px 21px;
-            border-radius: 10px;
-            font-weight: 700;
-            transition: 0.25s;
-        }
-
-        .btn-primary {
-            background: linear-gradient(110deg, #528fff, #8b78ee, #c27edb);
-            color: white;
-            box-shadow: 0 8px 25px rgba(82,143,255,0.2);
-        }
-
-        .btn-primary:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 12px 30px rgba(177,140,255,0.3);
-        }
-
-        .btn-secondary {
-            border: 1px solid var(--border);
-            color: var(--text);
-            background: rgba(255,255,255,0.025);
-        }
-
-        .btn-secondary:hover {
-            border-color: var(--pink);
-            color: var(--pink);
-        }
-
-        .hero-bottom {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 25px;
-            margin-top: 55px;
-            color: var(--muted);
-            font-size: 0.9rem;
-        }
-
-        .hero-bottom span {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .hero-bottom span:nth-child(1) strong {
-            color: var(--orange);
-        }
-
-        .hero-bottom span:nth-child(2) strong {
-            color: var(--purple);
-        }
-
-        .hero-bottom span:nth-child(3) strong {
-            color: var(--cyan);
-        }
-
-        /* SOBRE MIM */
-
-        .about-layout {
-            display: grid;
-            grid-template-columns: 1.15fr 0.85fr;
-            gap: 55px;
-            align-items: center;
-        }
-
-        .about-text p {
-            color: var(--muted);
-            margin-bottom: 18px;
-            font-size: 1.02rem;
-        }
-
-        .about-text strong {
-            color: var(--text);
-        }
-
-        .about-visual {
-            position: relative;
-            min-height: 370px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            isolation: isolate;
-        }
-
-        .about-visual::before {
-            content: "";
-            position: absolute;
-            width: 230px;
-            height: 230px;
-            border-radius: 50%;
-            background: linear-gradient(
-                135deg,
-                rgba(98,165,255,0.22),
-                rgba(177,140,255,0.2),
-                rgba(241,139,197,0.17)
-            );
-            filter: blur(55px);
-            z-index: -1;
-        }
-
-        .visual-orbit {
-            width: 275px;
-            height: 275px;
-            border: 1px solid rgba(98,165,255,0.4);
-            border-radius: 50%;
-            position: relative;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow:
-                0 0 50px rgba(98,165,255,0.09),
-                inset 0 0 50px rgba(177,140,255,0.08);
-            animation: orbitGlow 5s ease-in-out infinite alternate;
-        }
-
-        .visual-orbit::before,
-        .visual-orbit::after {
-            content: "";
-            position: absolute;
-            border: 1px dashed rgba(177,140,255,0.4);
-            border-radius: 50%;
-        }
-
-        .visual-orbit::before {
-            width: 220px;
-            height: 220px;
-        }
-
-        .visual-orbit::after {
-            width: 345px;
-            height: 345px;
-            border-color: rgba(85,224,220,0.25);
-        }
-
-        .visual-center {
-            width: 130px;
-            height: 130px;
-            border-radius: 35px;
-            transform: rotate(-8deg);
-            background: linear-gradient(140deg, #427ee8, #956ce9 60%, #d17fc3);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-family: "Space Grotesk", sans-serif;
-            font-size: 2.7rem;
-            font-weight: 700;
-            box-shadow:
-                0 15px 45px rgba(98,120,255,0.3),
-                0 0 35px rgba(241,139,197,0.2);
-            z-index: 2;
-            position: relative;
-        }
-
-        .visual-center::after {
-            content: "";
-            position: absolute;
-            inset: 7px;
-            border: 1px solid rgba(255,255,255,0.3);
-            border-radius: 29px;
-        }
-
-        .orbit-icon {
-            position: absolute;
-            z-index: 3;
-            width: 48px;
-            height: 48px;
-            border-radius: 14px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.35rem;
-            background: var(--surface-light);
-            border: 1px solid var(--border);
-            box-shadow: 0 8px 25px rgba(0,0,0,0.25);
-        }
-
-        .orbit-icon.one {
-            top: 10px;
-            left: 45px;
-            color: var(--cyan);
-            border-color: rgba(85,224,220,0.4);
-        }
-
-        .orbit-icon.two {
-            right: -5px;
-            top: 100px;
-            color: var(--purple);
-            border-color: rgba(177,140,255,0.4);
-        }
-
-        .orbit-icon.three {
-            bottom: 10px;
-            left: 55px;
-            color: var(--pink);
-            border-color: rgba(241,139,197,0.4);
-        }
-
-        .orbit-icon.four {
-            left: -10px;
-            top: 155px;
-            color: var(--orange);
-            border-color: rgba(255,184,107,0.4);
-        }
-
-        @keyframes orbitGlow {
-            from {
-                box-shadow: 0 0 30px rgba(98,165,255,0.06);
-                transform: rotate(-2deg);
-            }
-            to {
-                box-shadow: 0 0 65px rgba(177,140,255,0.16);
-                transform: rotate(2deg);
-            }
-        }
-
-        /* EXPERIÊNCIA */
-
-        .experience-list {
-            display: grid;
-            gap: 20px;
-            position: relative;
-        }
-
-        .experience-card {
-            display: grid;
-            grid-template-columns: 1fr auto;
-            gap: 20px;
-            padding: 29px;
-            border: 1px solid var(--border);
-            border-left: 3px solid var(--cyan);
-            background: linear-gradient(120deg, rgba(23,35,61,0.85), rgba(17,26,48,0.85));
-            border-radius: 16px;
-            transition: 0.25s;
-        }
-
-        .experience-card:nth-child(2) {
-            border-left-color: var(--orange);
-        }
-
-        .experience-card:hover {
-            transform: translateY(-3px);
-            border-color: rgba(98,165,255,0.5);
-            box-shadow: 0 12px 30px rgba(35,70,130,0.12);
-        }
-
-        .experience-card h3 {
-            font-family: "Space Grotesk", sans-serif;
-            font-size: 1.25rem;
-        }
-
-        .experience-card p {
-            color: var(--muted);
-            margin-top: 10px;
-            max-width: 700px;
-        }
-
-        .experience-role {
-            color: var(--cyan);
-            font-size: 0.9rem;
-            font-weight: 700;
-            white-space: nowrap;
-            padding: 7px 12px;
-            background: rgba(85,224,220,0.08);
-            border: 1px solid rgba(85,224,220,0.22);
-            border-radius: 8px;
-            height: fit-content;
-        }
-
-        .experience-card:nth-child(2) .experience-role {
-            color: var(--orange);
-            background: rgba(255,184,107,0.08);
-            border-color: rgba(255,184,107,0.25);
-        }
-
-        /* HABILIDADES */
-
-        .skills-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 18px;
-        }
-
-        .skill-card {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            padding: 25px;
-            border-radius: 15px;
-            transition: 0.25s;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .skill-card::before {
-            content: "";
-            position: absolute;
-            height: 3px;
-            width: 0;
-            left: 0;
-            top: 0;
-            background: var(--card-color, var(--blue));
-            transition: width 0.35s;
-        }
-
-        .skill-card:hover::before {
-            width: 100%;
-        }
-
-        .skill-card:hover {
-            transform: translateY(-5px);
-            border-color: var(--card-color, var(--blue));
-            box-shadow: 0 12px 30px rgba(0,0,0,0.15);
-        }
-
-        .skill-icon {
-            width: 48px;
-            height: 48px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.5rem;
-            border-radius: 13px;
-            background: rgba(98,165,255,0.12);
-            margin-bottom: 18px;
-        }
-
-        .skill-card:nth-child(1) { --card-color: var(--blue); }
-        .skill-card:nth-child(2) { --card-color: var(--orange); }
-        .skill-card:nth-child(3) { --card-color: var(--purple); }
-        .skill-card:nth-child(4) { --card-color: var(--pink); }
-        .skill-card:nth-child(5) { --card-color: var(--cyan); }
-        .skill-card:nth-child(6) { --card-color: var(--orange); }
-
-        .skill-card:nth-child(2) .skill-icon {
-            background: rgba(255,184,107,0.12);
-        }
-
-        .skill-card:nth-child(3) .skill-icon {
-            background: rgba(177,140,255,0.12);
-        }
-
-        .skill-card:nth-child(4) .skill-icon {
-            background: rgba(241,139,197,0.12);
-        }
-
-        .skill-card:nth-child(5) .skill-icon {
-            background: rgba(85,224,220,0.1);
-        }
-
-        .skill-card:nth-child(6) .skill-icon {
-            background: rgba(255,184,107,0.1);
-        }
-
-        .skill-card h3 {
-            font-family: "Space Grotesk", sans-serif;
-            margin-bottom: 8px;
-        }
-
-        .skill-card p {
-            color: var(--muted);
-            font-size: 0.92rem;
-        }
-
-        .learning-label {
-            display: inline-block;
-            color: var(--card-color, var(--cyan));
-            font-size: 0.75rem;
-            margin-top: 14px;
-            font-weight: 700;
-        }
-
-        /* PROJETOS */
-
-        .projects-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 22px;
-        }
-
-        .project-card {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 17px;
-            overflow: hidden;
-            transition: 0.25s;
-        }
-
-        .project-card:hover {
-            transform: translateY(-5px);
-            border-color: rgba(98,165,255,0.5);
-            box-shadow: 0 15px 35px rgba(40,65,130,0.15);
-        }
-
-        .project-cover {
-            height: 175px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 3.5rem;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .project-cover.blue {
-            background: linear-gradient(135deg, #173c73, #5943a0, #754b9b);
-        }
-
-        .project-cover.purple {
-            background: linear-gradient(135deg, #42316e, #783f83, #a34e83);
-        }
-
-        .project-cover::before {
-            content: "";
-            position: absolute;
-            width: 150px;
-            height: 150px;
-            border: 1px solid rgba(255,255,255,0.16);
-            border-radius: 50%;
-            left: -45px;
-            bottom: -90px;
-        }
-
-        .project-cover::after {
-            content: "";
-            position: absolute;
-            width: 200px;
-            height: 200px;
-            border: 1px solid rgba(255,255,255,0.15);
-            border-radius: 50%;
-            right: -40px;
-            top: -90px;
-        }
-
-        .project-cover span {
-            position: relative;
-            z-index: 1;
-            filter: drop-shadow(0 5px 15px rgba(0,0,0,0.25));
-        }
-
-        .project-info {
-            padding: 25px;
-        }
-
-        .project-info h3 {
-            font-family: "Space Grotesk", sans-serif;
-            font-size: 1.3rem;
-        }
-
-        .project-info p {
-            color: var(--muted);
-            margin: 10px 0 18px;
-        }
-
-        .project-link {
-            color: var(--cyan);
-            font-weight: 700;
-            font-size: 0.9rem;
-            transition: 0.2s;
-        }
-
-        .project-link:hover {
-            color: var(--pink);
-        }
-
-        /* OBJETIVOS */
-
-        .goals-panel {
-            padding: 38px;
-            border-radius: 20px;
-            border: 1px solid rgba(177,140,255,0.3);
-            background:
-                radial-gradient(circle at 90% 10%, rgba(177,140,255,0.15), transparent 35%),
-                radial-gradient(circle at 10% 100%, rgba(241,139,197,0.08), transparent 35%),
-                linear-gradient(120deg, #14213b, #171b39);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .goals-panel::after {
-            content: "</>";
-            position: absolute;
-            right: 35px;
-            bottom: 0;
-            font-family: "Space Grotesk", sans-serif;
-            font-size: 5rem;
-            font-weight: 700;
-            color: rgba(177,140,255,0.09);
-            pointer-events: none;
-        }
-
-        .goals-panel h2 {
-            font-family: "Space Grotesk", sans-serif;
-            font-size: clamp(1.7rem, 4vw, 2.4rem);
-            margin-top: 8px;
-        }
-
-        .goals-panel p {
-            color: var(--muted);
-            max-width: 750px;
-            margin-top: 12px;
-        }
-
-        .goal-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-            margin-top: 25px;
-        }
-
-        .goal-tags span {
-            border: 1px solid rgba(98,165,255,0.3);
-            background: rgba(98,165,255,0.08);
-            padding: 8px 14px;
-            border-radius: 30px;
-            font-size: 0.88rem;
-            color: #c9dcff;
-            transition: 0.25s;
-        }
-
-        .goal-tags span:nth-child(2) {
-            border-color: rgba(85,224,220,0.3);
-            background: rgba(85,224,220,0.08);
-            color: #a9f4ef;
-        }
-
-        .goal-tags span:nth-child(3) {
-            border-color: rgba(241,139,197,0.3);
-            background: rgba(241,139,197,0.08);
-            color: #ffc5e5;
-        }
-
-        .goal-tags span:nth-child(4) {
-            border-color: rgba(255,184,107,0.3);
-            background: rgba(255,184,107,0.08);
-            color: #ffdaae;
-        }
-
-        .goal-tags span:hover {
-            transform: translateY(-2px);
-            filter: brightness(1.2);
-        }
-
-        /* CONTATO */
-
-        .contact-content {
-            text-align: center;
-            max-width: 680px;
-            margin: auto;
-        }
-
-        .contact-content p {
-            color: var(--muted);
-            margin: 15px auto 28px;
-        }
-
-        .contact-links {
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 15px;
-        }
-
-        footer {
-            border-top: 1px solid var(--border);
-            padding: 25px 0;
-            text-align: center;
-            color: var(--muted);
-            font-size: 0.85rem;
-            position: relative;
-        }
-
-        footer::before {
-            content: "";
-            display: block;
-            position: absolute;
-            top: -1px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 150px;
-            height: 2px;
-            background: linear-gradient(90deg, var(--blue), var(--purple), var(--pink), var(--orange), var(--cyan));
-        }
-
-        footer span {
-            background: linear-gradient(90deg, var(--cyan), var(--purple), var(--pink));
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-            font-weight: 700;
-        }
-
-        /* RESPONSIVIDADE */
-
-        @media (max-width: 850px) {
-            .nav-links {
-                gap: 4px;
-            }
-
-            .nav-links a {
-                padding: 8px;
-                font-size: 0.82rem;
-            }
-
-            .about-layout {
-                grid-template-columns: 1fr;
-            }
-
-            .about-visual {
-                min-height: 340px;
-            }
-
-            .skills-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-        }
-
-        @media (max-width: 680px) {
-            .menu-btn {
-                display: block;
-            }
-
-            .nav-links {
-                display: none;
-                position: absolute;
-                top: 76px;
-                left: 0;
-                width: 100%;
-                padding: 25px 5%;
-                background: rgba(13,21,41,0.98);
-                border-bottom: 1px solid rgba(98,165,255,0.25);
-                box-shadow: 0 15px 35px rgba(0,0,0,0.3);
-                flex-direction: column;
-                align-items: flex-start;
-                gap: 12px;
-            }
-
-            .nav-links.open {
-                display: flex;
-            }
-
-            .nav-links a {
-                width: 100%;
-                padding: 11px 14px;
-                font-size: 0.95rem;
-            }
-
-            .hero {
-                min-height: 590px;
-            }
-
-            .hero h1 {
-                letter-spacing: -1.5px;
-            }
-
-            .hero-bottom {
-                gap: 13px;
-                flex-direction: column;
-            }
-
-            .experience-card {
-                grid-template-columns: 1fr;
-            }
-
-            .experience-role {
-                width: fit-content;
-                white-space: normal;
-            }
-
-            .skills-grid,
-            .projects-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .section {
-                padding: 75px 0;
-            }
-
-            .goals-panel {
-                padding: 25px;
-            }
-
-            .goals-panel::after {
-                font-size: 3rem;
-                right: 15px;
-            }
-
-            .visual-orbit {
-                transform: scale(0.85);
-            }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            *,
-            *::before,
-            *::after {
-                scroll-behavior: auto !important;
-                animation-duration: 0.01ms !important;
-                transition-duration: 0.01ms !important;
-            }
-        }
-    </style>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
 </head>
 
 <body>
 
-    <header>
-        <nav class="container">
-            <a href="#inicio" class="logo">AL<span>.</span></a>
+    <!-- CENÁRIO CINEMATOGRÁFICO -->
+    <div class="space-scene" aria-hidden="true">
+        <div class="space-nebula"></div>
+        <div class="space-stage">
+            <div class="space-earth" id="spaceEarth">
+                <div class="space-globe">
+                    <div class="space-earth-map"></div>
+                    <div class="space-clouds"></div>
+                    <div class="space-terminator"></div>
+                </div>
+                <div class="space-limb"></div>
+            </div>
+
+            <div class="space-moon" id="spaceMoon">
+                <div class="space-globe">
+                    <div class="space-moon-map"></div>
+                    <div class="space-moon-terminator"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="background-grid"></div>
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+
+    <header class="header">
+        <nav class="nav container">
+            <a href="#inicio" class="brand">A<span>.</span>L</a>
+
+            <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false">
+                <span></span><span></span>
+            </button>
 
             <ul class="nav-links" id="navLinks">
-                <li><a href="#inicio" data-pt="Início" data-en="Home">Início</a></li>
-                <li><a href="#sobre" data-pt="Sobre mim" data-en="About me">Sobre mim</a></li>
-                <li><a href="#experiencia" data-pt="Experiência" data-en="Experience">Experiência</a></li>
-                <li><a href="#habilidades" data-pt="Habilidades" data-en="Skills">Habilidades</a></li>
+                <li><a href="#inicio" class="active" data-pt="Início" data-en="Home">Início</a></li>
+                <li><a href="#sobre" data-pt="Sobre mim" data-en="About">Sobre mim</a></li>
+                <li><a href="#experiencia" data-pt="Trajetória" data-en="Journey">Trajetória</a></li>
+                <li><a href="#habilidades" data-pt="Conhecimentos" data-en="Skills">Conhecimentos</a></li>
                 <li><a href="#projetos" data-pt="Projetos" data-en="Projects">Projetos</a></li>
-                <li><a href="#contato" data-pt="Contato" data-en="Contact">Contato</a></li>
             </ul>
 
-            <div class="nav-actions">
-                <button class="language-btn" id="languageBtn" type="button" aria-label="Alterar idioma">EN</button>
-                <button class="menu-btn" id="menuBtn" type="button" aria-label="Abrir menu" aria-expanded="false">☰</button>
+            <div class="nav-right">
+                <span class="nav-status">
+                    <i></i>
+                    <span data-pt="EM CONSTRUÇÃO" data-en="IN PROGRESS">EM CONSTRUÇÃO</span>
+                </span>
+                <button class="language-toggle" id="languageToggle" type="button">EN</button>
             </div>
         </nav>
     </header>
 
     <main>
-
-        <!-- INÍCIO -->
+        <!-- HERO -->
         <section class="hero container" id="inicio">
             <div class="hero-content">
-
-                <div class="hero-tag"
-                    data-pt="Estudante de Análise e Desenvolvimento de Sistemas"
-                    data-en="Systems Analysis and Development Student">
-                    Estudante de Análise e Desenvolvimento de Sistemas
+                <div class="hero-kicker reveal">
+                    <span class="kicker-line"></span>
+                    <span data-pt="PORTFÓLIO PESSOAL / 2026" data-en="PERSONAL PORTFOLIO / 2026">PORTFÓLIO PESSOAL / 2026</span>
                 </div>
 
-                <h1>
-                    <span data-pt="Olá, eu sou Alessandra." data-en="Hi, I'm Alessandra.">Olá, eu sou Alessandra.</span>
-                    <br>
-                    <span data-pt="Construindo meu caminho na tecnologia." data-en="Building my path in technology.">Construindo meu caminho na tecnologia.</span>
+                <p class="hero-intro reveal" data-pt="Olá, meu nome é" data-en="Hey, my name is">Olá, meu nome é</p>
+
+                <h1 class="hero-title reveal">
+                    Alessandra<span class="title-dot">.</span>
                 </h1>
 
-                <p class="hero-description"
-                    data-pt="Estou começando minha jornada na área de tecnologia, unindo minha experiência profissional, meus estudos e a vontade de transformar ideias em soluções. Tenho interesse tanto em desenvolvimento de sistemas quanto em infraestrutura e cibersegurança."
-                    data-en="I'm beginning my journey in technology, combining my professional experience, studies and desire to turn ideas into solutions. I'm interested in both software development and IT infrastructure and cybersecurity.">
-                    Estou começando minha jornada na área de tecnologia, unindo minha experiência profissional, meus estudos e a vontade de transformar ideias em soluções. Tenho interesse tanto em desenvolvimento de sistemas quanto em infraestrutura e cibersegurança.
+                <div class="hero-subtitle reveal">
+                    <span class="subtitle-symbol">↳</span>
+                    <span class="typing-text" id="typingText" aria-live="off"></span>
+                    <span class="typing-cursor" aria-hidden="true"></span>
+                </div>
+
+                <p class="hero-description reveal"
+                   data-pt="Vim da área de PCP e encontrei na tecnologia um novo caminho para explorar. Hoje estudo Análise e Desenvolvimento de Sistemas, desenvolvo projetos e sigo descobrindo onde posso chegar."
+                   data-en="I come from Production Planning and Control and found a new path to explore in technology. I'm currently studying Systems Analysis and Development, building projects and discovering where this journey can take me.">
+                    Vim da área de PCP e encontrei na tecnologia um novo caminho para explorar. Hoje estudo Análise e Desenvolvimento de Sistemas, desenvolvo projetos e sigo descobrindo onde posso chegar.
                 </p>
 
-                <div class="hero-buttons">
-                    <a href="#projetos" class="btn btn-primary"
-                        data-pt="Conheça meus projetos" data-en="Explore my projects">Conheça meus projetos</a>
-
-                    <a href="#contato" class="btn btn-secondary"
-                        data-pt="Vamos conversar" data-en="Let's connect">Vamos conversar</a>
+                <div class="hero-actions reveal">
+                    <a href="#projetos" class="button button-main">
+                        <span data-pt="Explorar projetos" data-en="Explore projects">Explorar projetos</span>
+                        <span>↗</span>
+                    </a>
+                    <a href="#sobre" class="text-link" data-pt="Conheça minha história" data-en="Get to know me">
+                        Conheça minha história <span>↓</span>
+                    </a>
                 </div>
 
-                <div class="hero-bottom">
-                    <span>📍 <strong>Salto - SP</strong></span>
-                    <span>🎓 <strong data-pt="ADS | CEUNSP" data-en="Systems Development | CEUNSP">ADS | CEUNSP</strong></span>
-                    <span>💻 <strong data-pt="Em constante aprendizado" data-en="Always learning">Em constante aprendizado</strong></span>
+                <div class="hero-social reveal">
+                    <a href="https://github.com/alessandracorrealima2004-prog" target="_blank" rel="noopener noreferrer">GITHUB ↗</a>
+                    <span></span>
+                    <a href="https://www.linkedin.com/in/alessandra-lopes-696b233a1/" target="_blank" rel="noopener noreferrer">LINKEDIN ↗</a>
                 </div>
+            </div>
+
+            <!-- ASSINATURA TIPOGRÁFICA -->
+            <div class="hero-art reveal">
+
+                <div class="art-signature">
+                    <strong>AL<span>.</span></strong>
+                    <span class="signature-name">CREATIVE MIND</span>
+                    <span class="signature-divider"></span>
+                    <small>LEARNING / BUILDING</small>
+                </div>
+
+                <div class="floating-code code-top">
+                    <span class="code-dots">● ● ●</span>
+                    <span>const future = "IT";</span>
+                </div>
+
+                <div class="floating-code code-bottom">
+                    <span class="code-purple">01</span>
+                    <span>keepLearning( );</span>
+                </div>
+
+                <div class="art-cross cross-one">+</div>
+                <div class="art-cross cross-two">+</div>
+                <div class="art-star">✳</div>
+            </div>
+
+            <div class="hero-index mono">
+                <span>01 — 06</span>
+                <span>SCROLL TO EXPLORE ↓</span>
             </div>
         </section>
 
-        <!-- SOBRE MIM -->
-        <section class="section container" id="sobre">
-            <div class="section-heading">
-                <span class="eyebrow" data-pt="01 / Um pouco sobre mim" data-en="01 / A little about me">01 / Um pouco sobre mim</span>
-                <h2 data-pt="Quem sou <span>eu?</span>" data-en="Who am <span>I?</span>">Quem sou <span>eu?</span></h2>
-            </div>
-
-            <div class="about-layout">
-
-                <div class="about-text">
-                    <p
-                        data-pt="Minha entrada na tecnologia é recente, mas a vontade de aprender e descobrir coisas novas sempre esteve comigo. Atualmente, curso Análise e Desenvolvimento de Sistemas e estou aproveitando essa fase para conhecer melhor as possibilidades da área e colocar a mão na massa."
-                        data-en="My journey into technology is recent, but the desire to learn and discover new things has always been with me. I'm currently studying Systems Analysis and Development and making the most of this stage to explore the field and gain hands-on experience.">
-                        Minha entrada na tecnologia é recente, mas a vontade de aprender e descobrir coisas novas sempre esteve comigo. Atualmente, curso Análise e Desenvolvimento de Sistemas e estou aproveitando essa fase para conhecer melhor as possibilidades da área e colocar a mão na massa.
-                    </p>
-
-                    <p
-                        data-pt="Venho de experiências profissionais ligadas ao PCP e à logística, que me ensinaram bastante sobre organização, processos, trabalho em equipe e resolução de problemas. Hoje, também busco levar esse olhar prático para os meus estudos e projetos de tecnologia."
-                        data-en="My previous professional experience in production planning and logistics taught me a lot about organization, processes, teamwork and problem-solving. Today, I bring this practical perspective into my technology studies and projects.">
-                        Venho de experiências profissionais ligadas ao PCP e à logística, que me ensinaram bastante sobre organização, processos, trabalho em equipe e resolução de problemas. Hoje, também busco levar esse olhar prático para os meus estudos e projetos de tecnologia.
-                    </p>
-
-                    <p
-                        data-pt="Ainda tenho muito para aprender, e é justamente isso que me motiva. Tenho interesse em desenvolvimento de sistemas, infraestrutura de TI e cibersegurança. Quero construir minha trajetória aos poucos, ganhar experiência e participar de projetos nos quais eu possa aprender, contribuir e evoluir."
-                        data-en="I still have a lot to learn, and that's exactly what motivates me. I'm interested in software development, IT infrastructure and cybersecurity. I want to build my career step by step, gain experience and take part in projects where I can learn, contribute and grow.">
-                        Ainda tenho muito para aprender, e é justamente isso que me motiva. Tenho interesse em desenvolvimento de sistemas, infraestrutura de TI e cibersegurança. Quero construir minha trajetória aos poucos, ganhar experiência e participar de projetos nos quais eu possa aprender, contribuir e evoluir.
-                    </p>
+        <!-- SOBRE -->
+        <section class="section about-section" id="sobre">
+            <div class="container">
+                <div class="section-top reveal">
+                    <span class="section-number">01 / ABOUT ME</span>
+                    <span class="section-line"></span>
+                    <span class="section-note" data-pt="UM POUCO SOBRE MIM" data-en="A LITTLE ABOUT ME">UM POUCO SOBRE MIM</span>
                 </div>
 
-                <div class="about-visual" aria-label="Decoração visual com elementos de tecnologia">
-                    <div class="visual-orbit">
-                        <div class="visual-center">AL</div>
-                        <div class="orbit-icon one">⌘</div>
-                        <div class="orbit-icon two">⌁</div>
-                        <div class="orbit-icon three">✳</div>
-                        <div class="orbit-icon four">‹/›</div>
+                <div class="about-layout">
+                    <div class="about-heading reveal">
+                        <p class="overline" data-pt="NÃO FOI UMA LINHA RETA." data-en="IT WASN'T A STRAIGHT LINE.">NÃO FOI UMA LINHA RETA.</p>
+                        <h2 data-pt="Minha história também faz parte do meu <em>código.</em>" data-en="My story is part of my <em>code.</em>">
+                            Minha história também faz parte do meu <em>código.</em>
+                        </h2>
+                        <div class="scribble">✳</div>
+                    </div>
+
+                    <div class="about-text reveal">
+                        <p data-pt="Minha vida profissional começou na indústria, trabalhando com PCP. Foi ali que aprendi a lidar com prioridades, informações, organização e processos que precisam acontecer de verdade — não só no papel."
+                           data-en="My professional journey started in industry, working in Production Planning and Control. That's where I learned to deal with priorities, information, organization and processes that need to work in real life — not just on paper.">
+                            Minha vida profissional começou na indústria, trabalhando com PCP. Foi ali que aprendi a lidar com prioridades, informações, organização e processos que precisam acontecer de verdade — não só no papel.
+                        </p>
+
+                        <p data-pt="A curiosidade por tecnologia foi crescendo. Comecei a querer entender como os sistemas funcionam, como são construídos e como podem facilitar tarefas do cotidiano. Essa curiosidade me levou ao curso de Análise e Desenvolvimento de Sistemas no CEUNSP."
+                           data-en="My curiosity about technology kept growing. I wanted to understand how systems work, how they are built and how they can make everyday tasks easier. That curiosity led me to study Systems Analysis and Development at CEUNSP.">
+                            A curiosidade por tecnologia foi crescendo. Comecei a querer entender como os sistemas funcionam, como são construídos e como podem facilitar tarefas do cotidiano. Essa curiosidade me levou ao curso de Análise e Desenvolvimento de Sistemas no CEUNSP.
+                        </p>
+
+                        <p data-pt="Sou prática, organizada e paciente. Gosto de aprender, fazer perguntas e entender o motivo das coisas. Não preciso saber tudo agora — gosto de perceber que estou evoluindo e transformando o que aprendo em algo concreto."
+                           data-en="I'm practical, organized and patient. I enjoy learning, asking questions and understanding why things work the way they do. I don't need to know everything right now — I like seeing myself grow and turning what I learn into something real.">
+                            Sou prática, organizada e paciente. Gosto de aprender, fazer perguntas e entender o motivo das coisas. Não preciso saber tudo agora — gosto de perceber que estou evoluindo e transformando o que aprendo em algo concreto.
+                        </p>
+
+                        <div class="about-signature">
+                            <span class="signature-mark">AL</span>
+                            <div>
+                                <strong>Alessandra</strong>
+                                <small data-pt="ADS · CEUNSP · SALTO/SP" data-en="SYSTEMS DEVELOPMENT · CEUNSP · BRAZIL">ADS · CEUNSP · SALTO/SP</small>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
+                <div class="about-facts reveal">
+                    <div class="fact-item">
+                        <span class="fact-label">01 / BASE</span>
+                        <strong data-pt="PCP e processos" data-en="Production & processes">PCP e processos</strong>
+                    </div>
+                    <div class="fact-item">
+                        <span class="fact-label">02 / AGORA</span>
+                        <strong data-pt="Análise e Desenvolvimento de Sistemas" data-en="Systems Analysis and Development">Análise e Desenvolvimento de Sistemas</strong>
+                    </div>
+                    <div class="fact-item">
+                        <span class="fact-label">03 / CURIOSIDADE</span>
+                        <strong data-pt="Infraestrutura e segurança" data-en="Infrastructure & security">Infraestrutura e segurança</strong>
+                    </div>
+                </div>
             </div>
         </section>
 
         <!-- EXPERIÊNCIA -->
-        <section class="section container" id="experiencia">
-            <div class="section-heading">
-                <span class="eyebrow" data-pt="02 / Minha trajetória" data-en="02 / My journey">02 / Minha trajetória</span>
-                <h2 data-pt="Experiência <span>profissional</span>" data-en="Professional <span>experience</span>">Experiência <span>profissional</span></h2>
-                <p
-                    data-pt="Experiências que contribuíram para minha formação profissional e para a forma como encaro novos desafios."
-                    data-en="Experiences that have contributed to my professional development and the way I approach new challenges.">
-                    Experiências que contribuíram para minha formação profissional e para a forma como encaro novos desafios.
-                </p>
-            </div>
+        <section class="section journey-section" id="experiencia">
+            <div class="container">
+                <div class="section-top reveal">
+                    <span class="section-number">02 / JOURNEY</span>
+                    <span class="section-line"></span>
+                    <span class="section-note" data-pt="MINHA TRAJETÓRIA" data-en="MY JOURNEY">MINHA TRAJETÓRIA</span>
+                </div>
 
-            <div class="experience-list">
+                <div class="section-heading-row reveal">
+                    <h2 data-pt="Cada etapa<br>me trouxe até <em>aqui.</em>" data-en="Every step<br>brought me <em>here.</em>">
+                        Cada etapa<br>me trouxe até <em>aqui.</em>
+                    </h2>
+                    <p data-pt="Antes de escrever linhas de código, aprendi muito sobre pessoas, rotina, responsabilidade e processos."
+                       data-en="Before writing lines of code, I learned a lot about people, routines, responsibility and processes.">
+                        Antes de escrever linhas de código, aprendi muito sobre pessoas, rotina, responsabilidade e processos.
+                    </p>
+                </div>
 
-                <article class="experience-card">
-                    <div>
-                        <h3>Multiaços</h3>
-                        <p
-                            data-pt="Atuação na área de Planejamento e Controle da Produção, com atividades relacionadas ao lançamento e acompanhamento de ordens de produção, organização de informações e acompanhamento de pendências. Também tenho buscado oportunidades para entender melhor os processos e contribuir com ideias de melhoria."
-                            data-en="Working in Production Planning and Control, with activities related to launching and tracking production orders, organizing information and monitoring pending tasks. I also look for opportunities to better understand processes and contribute improvement ideas.">
-                            Atuação na área de Planejamento e Controle da Produção, com atividades relacionadas ao lançamento e acompanhamento de ordens de produção, organização de informações e acompanhamento de pendências. Também tenho buscado oportunidades para entender melhor os processos e contribuir com ideias de melhoria.
-                        </p>
-                    </div>
-                    <span class="experience-role" data-pt="Assistente PCP" data-en="Production Planning Assistant">Assistente PCP</span>
-                </article>
+                <div class="timeline">
+                    <article class="timeline-item reveal">
+                        <div class="timeline-marker">02</div>
+                        <div class="timeline-date">EXPERIÊNCIA PROFISSIONAL</div>
+                        <div class="timeline-content">
+                            <span class="timeline-tag" data-pt="ATUAL / PCP" data-en="CURRENT / PRODUCTION PLANNING">ATUAL / PCP</span>
+                            <h3>Multiaços</h3>
+                            <h4 data-pt="Assistente PCP" data-en="Production Planning Assistant">Assistente PCP</h4>
+                            <p data-pt="Atuação no Planejamento e Controle da Produção, com lançamento e acompanhamento de ordens de produção, organização de informações e acompanhamento de pendências. Uma experiência que fortaleceu meu olhar para processos e oportunidades de melhoria."
+                               data-en="Working in Production Planning and Control, entering and tracking production orders, organizing information and following up on pending items. An experience that strengthened my perspective on processes and improvement opportunities.">
+                                Atuação no Planejamento e Controle da Produção, com lançamento e acompanhamento de ordens de produção, organização de informações e acompanhamento de pendências. Uma experiência que fortaleceu meu olhar para processos e oportunidades de melhoria.
+                            </p>
+                        </div>
+                    </article>
 
-                <article class="experience-card">
-                    <div>
-                        <h3>Aisin Automotive</h3>
-                        <p
-                            data-pt="Iniciei minha trajetória profissional como menor aprendiz, tendo contato com atividades de PCP e logística e também prestando apoio em rotinas da área contábil. Foi uma experiência importante para desenvolver responsabilidade, organização e aprender a trabalhar em equipe."
-                            data-en="I started my professional journey as an apprentice, gaining experience in production planning and logistics, while also supporting accounting routines. It was an important experience for developing responsibility, organization and teamwork.">
-                            Iniciei minha trajetória profissional como menor aprendiz, tendo contato com atividades de PCP e logística e também prestando apoio em rotinas da área contábil. Foi uma experiência importante para desenvolver responsabilidade, organização e aprender a trabalhar em equipe.
-                        </p>
-                    </div>
-                    <span class="experience-role" data-pt="Menor Aprendiz" data-en="Apprentice">Menor Aprendiz</span>
-                </article>
-
+                    <article class="timeline-item reveal">
+                        <div class="timeline-marker">01</div>
+                        <div class="timeline-date">PRIMEIRA EXPERIÊNCIA</div>
+                        <div class="timeline-content">
+                            <span class="timeline-tag" data-pt="INÍCIO PROFISSIONAL" data-en="CAREER BEGINNING">INÍCIO PROFISSIONAL</span>
+                            <h3>Aisin Automotive</h3>
+                            <h4 data-pt="Menor Aprendiz" data-en="Apprentice">Menor Aprendiz</h4>
+                            <p data-pt="Primeiro contato com o ambiente profissional, com vivência em PCP, logística e apoio em rotinas contábeis. Foi onde comecei a desenvolver responsabilidade, organização e trabalho em equipe."
+                               data-en="My first experience in a professional environment, with exposure to production planning, logistics and support for accounting routines. This is where I began developing responsibility, organization and teamwork.">
+                                Primeiro contato com o ambiente profissional, com vivência em PCP, logística e apoio em rotinas contábeis. Foi onde comecei a desenvolver responsabilidade, organização e trabalho em equipe.
+                            </p>
+                        </div>
+                    </article>
+                </div>
             </div>
         </section>
 
-        <!-- HABILIDADES -->
-        <section class="section container" id="habilidades">
-            <div class="section-heading">
-                <span class="eyebrow" data-pt="03 / Conhecimentos" data-en="03 / Knowledge">03 / Conhecimentos</span>
-                <h2 data-pt="O que estou <span>aprendendo</span>" data-en="What I'm <span>learning</span>">O que estou <span>aprendendo</span></h2>
-                <p
-                    data-pt="Tecnologias e assuntos que fazem parte dos meus estudos e do meu desenvolvimento profissional."
-                    data-en="Technologies and topics that are part of my studies and professional development.">
-                    Tecnologias e assuntos que fazem parte dos meus estudos e do meu desenvolvimento profissional.
-                </p>
-            </div>
+        <!-- CONHECIMENTOS -->
+        <section class="section skills-section" id="habilidades">
+            <div class="container">
+                <div class="section-top reveal">
+                    <span class="section-number">03 / TOOLBOX</span>
+                    <span class="section-line"></span>
+                    <span class="section-note" data-pt="ESTUDOS E INTERESSES" data-en="STUDIES & INTERESTS">ESTUDOS E INTERESSES</span>
+                </div>
 
-            <div class="skills-grid">
-
-                <article class="skill-card">
-                    <div class="skill-icon">🌐</div>
-                    <h3>HTML & CSS</h3>
-                    <p data-pt="Estruturação de páginas web, estilização e criação de layouts responsivos."
-                        data-en="Web page structure, styling and responsive layouts.">
-                        Estruturação de páginas web, estilização e criação de layouts responsivos.
+                <div class="section-heading-row reveal">
+                    <h2 data-pt="Construindo minha<br><em>caixa de ferramentas.</em>" data-en="Building my<br><em>toolbox.</em>">
+                        Construindo minha<br><em>caixa de ferramentas.</em>
+                    </h2>
+                    <p data-pt="Ainda estou no começo. Aqui estão algumas das tecnologias que venho estudando e áreas que quero conhecer melhor."
+                       data-en="I'm still at the beginning. Here are some technologies I've been studying and areas I'd like to explore further.">
+                        Ainda estou no começo. Aqui estão algumas das tecnologias que venho estudando e áreas que quero conhecer melhor.
                     </p>
-                    <span class="learning-label" data-pt="Em desenvolvimento" data-en="Currently learning">Em desenvolvimento</span>
-                </article>
+                </div>
 
-                <article class="skill-card">
-                    <div class="skill-icon">⚡</div>
-                    <h3>JavaScript</h3>
-                    <p data-pt="Lógica de programação e funcionalidades para páginas e aplicações web."
-                        data-en="Programming logic and features for web pages and applications.">
-                        Lógica de programação e funcionalidades para páginas e aplicações web.
-                    </p>
-                    <span class="learning-label" data-pt="Em desenvolvimento" data-en="Currently learning">Em desenvolvimento</span>
-                </article>
+                <div class="toolbox">
+                    <div class="toolbox-main reveal">
+                        <div class="toolbox-header">
+                            <span>01 — TECH STACK</span>
+                            <span class="toolbox-icon">⌘</span>
+                        </div>
 
-                <article class="skill-card">
-                    <div class="skill-icon">🐍</div>
-                    <h3>Python</h3>
-                    <p data-pt="Estudos de lógica de programação, fundamentos e resolução de problemas."
-                        data-en="Studying programming logic, fundamentals and problem-solving.">
-                        Estudos de lógica de programação, fundamentos e resolução de problemas.
-                    </p>
-                    <span class="learning-label" data-pt="Conhecimentos básicos" data-en="Basic knowledge">Conhecimentos básicos</span>
-                </article>
+                        <div class="tech-row">
+                            <span class="tech-code">01</span>
+                            <strong>HTML <i>&</i> CSS</strong>
+                            <span class="tech-level" data-pt="EM DESENVOLVIMENTO" data-en="LEARNING">EM DESENVOLVIMENTO</span>
+                        </div>
+                        <div class="tech-row">
+                            <span class="tech-code">02</span>
+                            <strong>JavaScript</strong>
+                            <span class="tech-level" data-pt="EM DESENVOLVIMENTO" data-en="LEARNING">EM DESENVOLVIMENTO</span>
+                        </div>
+                        <div class="tech-row">
+                            <span class="tech-code">03</span>
+                            <strong>Python</strong>
+                            <span class="tech-level" data-pt="BÁSICO" data-en="BASIC">BÁSICO</span>
+                        </div>
+                        <div class="tech-row">
+                            <span class="tech-code">04</span>
+                            <strong>SQL</strong>
+                            <span class="tech-level" data-pt="BÁSICO" data-en="BASIC">BÁSICO</span>
+                        </div>
+                    </div>
 
-                <article class="skill-card">
-                    <div class="skill-icon">🗄️</div>
-                    <h3>SQL</h3>
-                    <p data-pt="Fundamentos de banco de dados, consultas e manipulação de informações."
-                        data-en="Database fundamentals, queries and information handling.">
-                        Fundamentos de banco de dados, consultas e manipulação de informações.
-                    </p>
-                    <span class="learning-label" data-pt="Conhecimentos básicos" data-en="Basic knowledge">Conhecimentos básicos</span>
-                </article>
+                    <div class="toolbox-side reveal">
+                        <div class="interest-card interest-blue">
+                            <span class="interest-number">01</span>
+                            <div>
+                                <span class="interest-overline" data-pt="QUERO EXPLORAR" data-en="WANT TO EXPLORE">QUERO EXPLORAR</span>
+                                <h3>IT Infrastructure</h3>
+                                <p data-pt="Redes, sistemas operacionais, suporte e ambientes de TI."
+                                   data-en="Networks, operating systems, support and IT environments.">
+                                    Redes, sistemas operacionais, suporte e ambientes de TI.
+                                </p>
+                            </div>
+                            <span class="interest-arrow">↗</span>
+                        </div>
 
-                <article class="skill-card">
-                    <div class="skill-icon">🖥️</div>
-                    <h3>Infraestrutura de TI</h3>
-                    <p data-pt="Interesse em redes, sistemas operacionais, suporte e funcionamento de ambientes de TI."
-                        data-en="Interest in networks, operating systems, support and IT environments.">
-                        Interesse em redes, sistemas operacionais, suporte e funcionamento de ambientes de TI.
-                    </p>
-                    <span class="learning-label" data-pt="Em aprendizado" data-en="Currently learning">Em aprendizado</span>
-                </article>
-
-                <article class="skill-card">
-                    <div class="skill-icon">🔐</div>
-                    <h3 data-pt="Cibersegurança" data-en="Cybersecurity">Cibersegurança</h3>
-                    <p data-pt="Interesse em segurança da informação, proteção de dados e boas práticas digitais."
-                        data-en="Interest in information security, data protection and digital best practices.">
-                        Interesse em segurança da informação, proteção de dados e boas práticas digitais.
-                    </p>
-                    <span class="learning-label" data-pt="Área de interesse" data-en="Area of interest">Área de interesse</span>
-                </article>
-
+                        <div class="interest-card interest-purple">
+                            <span class="interest-number">02</span>
+                            <div>
+                                <span class="interest-overline" data-pt="TENHO CURIOSIDADE" data-en="CURIOUS ABOUT">TENHO CURIOSIDADE</span>
+                                <h3>Cybersecurity</h3>
+                                <p data-pt="Segurança da informação, proteção de dados e boas práticas digitais."
+                                   data-en="Information security, data protection and digital best practices.">
+                                    Segurança da informação, proteção de dados e boas práticas digitais.
+                                </p>
+                            </div>
+                            <span class="interest-arrow">↗</span>
+                        </div>
+                    </div>
+                </div>
             </div>
         </section>
 
         <!-- PROJETOS -->
-        <section class="section container" id="projetos">
-            <div class="section-heading">
-                <span class="eyebrow" data-pt="04 / Mão na massa" data-en="04 / Hands-on">04 / Mão na massa</span>
-                <h2 data-pt="Meus <span>projetos</span>" data-en="My <span>projects</span>">Meus <span>projetos</span></h2>
-                <p
-                    data-pt="Projetos e experiências práticas que fazem parte da minha evolução na tecnologia."
-                    data-en="Projects and practical experiences that are part of my growth in technology.">
-                    Projetos e experiências práticas que fazem parte da minha evolução na tecnologia.
-                </p>
-            </div>
+        <section class="section projects-section" id="projetos">
+            <div class="container">
+                <div class="section-top reveal">
+                    <span class="section-number">04 / SELECTED WORK</span>
+                    <span class="section-line"></span>
+                    <span class="section-note" data-pt="O QUE JÁ CONSTRUÍ" data-en="WHAT I'VE BUILT">O QUE JÁ CONSTRUÍ</span>
+                </div>
 
-            <div class="projects-grid">
+                <div class="section-heading-row reveal">
+                    <h2 data-pt="Ideias que viraram<br><em>projetos reais.</em>" data-en="Ideas turned into<br><em>real projects.</em>">
+                        Ideias que viraram<br><em>projetos reais.</em>
+                    </h2>
+                    <p data-pt="Gosto de aprender fazendo. Meu projeto principal une uma experiência que já conheço com os conhecimentos que estou desenvolvendo."
+                       data-en="I like learning by doing. My main project connects an area I already know with the skills I'm currently developing.">
+                        Gosto de aprender fazendo. Meu projeto principal une uma experiência que já conheço com os conhecimentos que estou desenvolvendo.
+                    </p>
+                </div>
 
-                <article class="project-card">
-                    <div class="project-cover blue"><span>📊</span></div>
-                    <div class="project-info">
-                        <h3>PCP Dashboard</h3>
-                        <p
-                            data-pt="Projeto de desenvolvimento de um painel web para organizar e visualizar informações de produção. Uma iniciativa que une minha experiência profissional com meus estudos em desenvolvimento."
-                            data-en="A web dashboard project to organize and display production information. An initiative that connects my professional experience with my software development studies.">
-                            Projeto de desenvolvimento de um painel web para organizar e visualizar informações de produção. Uma iniciativa que une minha experiência profissional com meus estudos em desenvolvimento.
+                <article class="featured-project reveal">
+                    <div class="project-visual">
+                        <div class="project-visual-top">
+                            <span>PROJECT_001</span>
+                            <span>WEB DEVELOPMENT</span>
+                        </div>
+
+                        <div class="dashboard-mockup">
+                            <div class="mock-sidebar">
+                                <span class="mock-logo">PCP<span>.</span></span>
+                                <i></i><i></i><i></i><i></i>
+                            </div>
+                            <div class="mock-content">
+                                <div class="mock-heading">
+                                    <span></span><span></span>
+                                </div>
+                                <div class="mock-stats">
+                                    <i></i><i></i><i></i>
+                                </div>
+                                <div class="mock-graph">
+                                    <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                                </div>
+                                <div class="mock-table">
+                                    <i></i><i></i><i></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="project-visual-bottom">
+                            <span>HTML / CSS / JAVASCRIPT</span>
+                            <span>AL — 2026</span>
+                        </div>
+                    </div>
+
+                    <div class="project-details">
+                        <div class="project-label">
+                            <span class="project-dot"></span>
+                            <span data-pt="PROJETO EM DESTAQUE" data-en="FEATURED PROJECT">PROJETO EM DESTAQUE</span>
+                        </div>
+
+                        <h3>PCP<br><em>Dashboard.</em></h3>
+
+                        <p data-pt="Um painel web desenvolvido para organizar e visualizar informações relacionadas à produção. A ideia nasceu do contato com a rotina de PCP e virou uma oportunidade de aplicar meus estudos em desenvolvimento web."
+                           data-en="A web dashboard developed to organize and visualize production-related information. The idea came from my experience with production planning and became an opportunity to apply what I've been learning in web development.">
+                            Um painel web desenvolvido para organizar e visualizar informações relacionadas à produção. A ideia nasceu do contato com a rotina de PCP e virou uma oportunidade de aplicar meus estudos em desenvolvimento web.
                         </p>
-                        <a class="project-link" href="https://alessandracorrealima2004-prog.github.io/painel-pcp-dashboard/" target="_blank" rel="noopener noreferrer"
-                            data-pt="Visualizar projeto ↗" data-en="View project ↗">Visualizar projeto ↗</a>
+
+                        <div class="project-tags">
+                            <span>HTML</span>
+                            <span>CSS</span>
+                            <span>JavaScript</span>
+                        </div>
+
+                        <a href="https://alessandracorrealima2004-prog.github.io/painel-pcp-dashboard/" target="_blank" rel="noopener noreferrer" class="project-visit">
+                            <span data-pt="VISITAR PROJETO" data-en="VISIT PROJECT">VISITAR PROJETO</span>
+                            <span>↗</span>
+                        </a>
                     </div>
                 </article>
 
-                <article class="project-card">
-                    <div class="project-cover purple"><span>💻</span></div>
-                    <div class="project-info">
-                        <h3 data-pt="Estudos e desenvolvimento" data-en="Studies and development">Estudos e desenvolvimento</h3>
-                        <p
-                            data-pt="Repositório com projetos, exercícios e atividades desenvolvidos durante minha jornada de aprendizado em Análise e Desenvolvimento de Sistemas."
-                            data-en="A repository with projects, exercises and activities developed during my learning journey in Systems Analysis and Development.">
-                            Repositório com projetos, exercícios e atividades desenvolvidos durante minha jornada de aprendizado em Análise e Desenvolvimento de Sistemas.
-                        </p>
-                        <a class="project-link" href="https://github.com/alessandracorrealima2004-prog" target="_blank" rel="noopener noreferrer"
-                            data-pt="Acessar GitHub ↗" data-en="Visit GitHub ↗">Acessar GitHub ↗</a>
+                <div class="github-strip reveal">
+                    <div>
+                        <span class="github-overline">MORE CODE / MORE LEARNING</span>
+                        <h3 data-pt="O próximo projeto pode estar no meu GitHub." data-en="The next project might be on my GitHub.">
+                            O próximo projeto pode estar no meu GitHub.
+                        </h3>
                     </div>
-                </article>
-
+                    <a href="https://github.com/alessandracorrealima2004-prog" target="_blank" rel="noopener noreferrer" aria-label="Abrir GitHub">GITHUB ↗</a>
+                </div>
             </div>
         </section>
 
-        <!-- OBJETIVOS -->
-        <section class="section container">
-            <div class="goals-panel">
-                <span class="eyebrow" data-pt="05 / Próximos passos" data-en="05 / What's next">05 / Próximos passos</span>
-                <h2 data-pt="Onde quero chegar?" data-en="Where do I want to go?">Onde quero chegar?</h2>
-
-                <p
-                    data-pt="Quero iniciar minha carreira profissional em TI, ter contato com novos desafios e aprender com pessoas experientes. Tenho curiosidade por diferentes áreas da tecnologia e quero construir uma base sólida para descobrir onde posso contribuir melhor."
-                    data-en="I want to start my professional career in IT, face new challenges and learn from experienced people. I'm curious about different areas of technology and want to build a strong foundation to discover where I can contribute best.">
-                    Quero iniciar minha carreira profissional em TI, ter contato com novos desafios e aprender com pessoas experientes. Tenho curiosidade por diferentes áreas da tecnologia e quero construir uma base sólida para descobrir onde posso contribuir melhor.
-                </p>
-
-                <div class="goal-tags">
-                    <span data-pt="Desenvolvimento de Sistemas" data-en="Software Development">Desenvolvimento de Sistemas</span>
-                    <span data-pt="Infraestrutura de TI" data-en="IT Infrastructure">Infraestrutura de TI</span>
-                    <span data-pt="Cibersegurança" data-en="Cybersecurity">Cibersegurança</span>
-                    <span data-pt="Aprendizado contínuo" data-en="Continuous learning">Aprendizado contínuo</span>
+        <!-- PRÓXIMOS PASSOS -->
+        <section class="next-section">
+            <div class="container next-layout reveal">
+                <div class="next-mark">∞</div>
+                <div>
+                    <span class="section-number">05 / WHAT'S NEXT</span>
+                    <h2 data-pt="Ainda tem muita coisa<br>para <em>descobrir.</em>" data-en="There's still so much<br>to <em>discover.</em>">
+                        Ainda tem muita coisa<br>para <em>descobrir.</em>
+                    </h2>
+                    <p data-pt="Quero fortalecer minha base, conhecer diferentes áreas da TI e participar de projetos que me desafiem a aprender. Por enquanto, sigo fazendo o que funciona para mim: estudar, testar, errar, ajustar e continuar."
+                       data-en="I want to strengthen my foundation, explore different areas of IT and take part in projects that challenge me to learn. For now, I'll keep doing what works for me: studying, testing, making mistakes, adjusting and moving forward.">
+                        Quero fortalecer minha base, conhecer diferentes áreas da TI e participar de projetos que me desafiem a aprender. Por enquanto, sigo fazendo o que funciona para mim: estudar, testar, errar, ajustar e continuar.
+                    </p>
                 </div>
             </div>
         </section>
 
         <!-- CONTATO -->
-        <section class="section container" id="contato">
-            <div class="contact-content">
-                <span class="eyebrow" data-pt="06 / Contato" data-en="06 / Contact">06 / Contato</span>
+        <section class="contact-section" id="contato">
+            <div class="container">
+                <div class="contact-top reveal">
+                    <span class="section-number">06 / SAY HELLO</span>
+                    <span class="contact-decoration">✳</span>
+                </div>
 
-                <h2
-                    data-pt="Vamos nos <span>conectar?</span>"
-                    data-en="Let's <span>connect?</span>">
-                    Vamos nos <span>conectar?</span>
-                </h2>
+                <div class="contact-layout reveal">
+                    <div>
+                        <p class="contact-overline" data-pt="CHEGOU ATÉ AQUI?" data-en="MADE IT THIS FAR?">CHEGOU ATÉ AQUI?</p>
+                        <h2 data-pt="Então vamos<br><em>conversar.</em>" data-en="Then let's<br><em>connect.</em>">
+                            Então vamos<br><em>conversar.</em>
+                        </h2>
+                        <p class="contact-description"
+                           data-pt="Gosto de trocar ideias sobre tecnologia, projetos e aprendizado. Meus trabalhos e minha trajetória estão nos links ao lado."
+                           data-en="I enjoy exchanging ideas about technology, projects and learning. You can find my work and professional journey through the links alongside.">
+                            Gosto de trocar ideias sobre tecnologia, projetos e aprendizado. Meus trabalhos e minha trajetória estão nos links ao lado.
+                        </p>
+                    </div>
 
-                <p
-                    data-pt="Estou aberta a oportunidades de estágio, novos aprendizados e conexões com pessoas da área de tecnologia. Será um prazer trocar experiências!"
-                    data-en="I'm open to internship opportunities, new learning experiences and connecting with people in technology. I'd be happy to exchange ideas!">
-                    Estou aberta a oportunidades de estágio, novos aprendizados e conexões com pessoas da área de tecnologia. Será um prazer trocar experiências!
-                </p>
+                    <div class="contact-links">
+                        <a href="https://www.linkedin.com/in/alessandra-lopes-696b233a1/" target="_blank" rel="noopener noreferrer">
+                            <span>LINKEDIN</span><strong>↗</strong>
+                        </a>
+                        <a href="https://github.com/alessandracorrealima2004-prog" target="_blank" rel="noopener noreferrer">
+                            <span>GITHUB</span><strong>↗</strong>
+                        </a>
+                    </div>
+                </div>
 
-                <div class="contact-links">
-                    <a class="btn btn-primary" href="https://www.linkedin.com/in/alessandra-lopes-696b233a1/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-                    <a class="btn btn-secondary" href="https://github.com/alessandracorrealima2004-prog" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                <div class="contact-footer">
+                    <span>AL<span class="blue-dot">.</span> — SALTO, SP</span>
+                    <span data-pt="FEITO COM CURIOSIDADE." data-en="MADE WITH CURIOSITY.">FEITO COM CURIOSIDADE.</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- AGRADECIMENTO FINAL -->
+        <section class="thank-you-section" id="agradecimento">
+            <div class="container">
+                <div class="thank-you-content reveal">
+                    <h2
+                        data-pt="Obrigada por chegar até aqui!"
+                        data-en="Thank you for making it this far!">
+                        Obrigada por chegar até aqui!
+                    </h2>
+
+                    <p
+                        data-pt="Que venham novas conexões, descobertas e possibilidades."
+                        data-en="Here's to new connections, discoveries, and possibilities.">
+                        Que venham novas conexões, descobertas e possibilidades.
+                    </p>
                 </div>
             </div>
         </section>
 
     </main>
 
-    <footer>
+    <!-- RODAPÉ -->
+    <footer class="footer">
         <div class="container">
-            <p>Desenvolvido por <span>Alessandra</span> · <span id="year"></span></p>
+            <span>© <span id="currentYear"></span> ALESSANDRA</span>
+            <span>DESIGN / DEVELOPMENT / LEARNING</span>
         </div>
     </footer>
-
-    <script>
-        // MENU MOBILE
-        const menuBtn = document.getElementById("menuBtn");
-        const navLinks = document.getElementById("navLinks");
-
-        menuBtn.addEventListener("click", () => {
-            const isOpen = navLinks.classList.toggle("open");
-
-            menuBtn.setAttribute("aria-expanded", isOpen);
-            menuBtn.setAttribute(
-                "aria-label",
-                isOpen ? "Fechar menu" : "Abrir menu"
-            );
-
-            menuBtn.textContent = isOpen ? "✕" : "☰";
-        });
-
-        // FECHAR MENU AO CLICAR EM UM LINK
-        document.querySelectorAll(".nav-links a").forEach(link => {
-            link.addEventListener("click", () => {
-                navLinks.classList.remove("open");
-                menuBtn.setAttribute("aria-expanded", "false");
-                menuBtn.setAttribute("aria-label", "Abrir menu");
-                menuBtn.textContent = "☰";
-            });
-        });
-
-        // ANO AUTOMÁTICO
-        document.getElementById("year").textContent = new Date().getFullYear();
-
-        // IDIOMAS
-        let currentLanguage = "pt";
-
-        const languageBtn = document.getElementById("languageBtn");
-
-        languageBtn.addEventListener("click", () => {
-            currentLanguage = currentLanguage === "pt" ? "en" : "pt";
-
-            document.documentElement.lang =
-                currentLanguage === "pt" ? "pt-BR" : "en";
-
-            document.querySelectorAll("[data-pt][data-en]").forEach(element => {
-                element.innerHTML = element.getAttribute(`data-${currentLanguage}`);
-            });
-
-            languageBtn.textContent = currentLanguage === "pt" ? "EN" : "PT";
-        });
-
-        // DESTAQUE DA ABA CONFORME A SEÇÃO VISÍVEL
-        const sections = document.querySelectorAll("main section[id]");
-        const navigationLinks = document.querySelectorAll(".nav-links a");
-
-        const sectionObserver = new IntersectionObserver(entries => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    navigationLinks.forEach(link => {
-                        link.classList.toggle(
-                            "active",
-                            link.getAttribute("href") === `#${entry.target.id}`
-                        );
-                    });
-                }
-            });
-        }, {
-            rootMargin: "-30% 0px -60% 0px"
-        });
-
-        sections.forEach(section => {
-            sectionObserver.observe(section);
-        });
-    </script>
 
 </body>
 </html>
